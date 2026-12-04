@@ -10,15 +10,4 @@ export const data: Place[] = [
     position: [23.6475, 90.597778],
     seeMoreLink: "https://en.wikipedia.org/wiki/Sonargaon",
   },
-
-  {
-    title: "Shilaidaha Kuthibari-Rabindranath Tagore's Residence",
-    type: "Historical",
-    description:
-      "Shilaidaha is a place in Kumarkhali Upazila of Kushtia District in Bangladesh. The place is famous for Kuthi Bari; a country house made by Dwarkanath Tagore. Rabindranath Tagore lived a part of life here and created some of his memorable poems while living here.",
-    picture:
-      "https://upload.wikimedia.org/wikipedia/commons/1/15/Tagore_Kuthibari.jpg",
-    position: [23.9199, 89.22],
-    seeMoreLink: "https://en.wikipedia.org/wiki/Shilaidaha",
-  },
 ];
