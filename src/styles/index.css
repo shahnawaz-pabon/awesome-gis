@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "./geoman.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Design tokens. Components only use these semantic names (bg-surface,
+ * text-muted, border-line, bg-accent…) so both themes stay in sync.
+ * ------------------------------------------------------------------------- */
+:root {
+  --app-bg: #e8edf2;
+  --surface: rgb(255 255 255 / 0.9);
+  --surface-solid: #ffffff;
+  --surface-2: #f1f5f9;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --line: rgb(15 23 42 / 0.09);
+  --accent: #0d9488;
+  --accent-2: #0f766e;
+  --accent-fg: #ffffff;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow: 0 8px 24px -12px rgb(15 23 42 / 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --app-bg: #0b1220;
+  --surface: rgb(15 23 42 / 0.88);
+  --surface-solid: #0f172a;
+  --surface-2: #1e293b;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+  --line: rgb(148 163 184 / 0.14);
+  --accent: #2dd4bf;
+  --accent-2: #5eead4;
+  --accent-fg: #042f2e;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-app: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --shadow-float: var(--shadow);
+
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-app font-sans text-fg antialiased;
+    transition: background-color 0.3s ease;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+}
+
+@layer components {
+  /* Frosted panel used for every floating surface. */
+  .glass {
+    @apply border border-line bg-surface shadow-float backdrop-blur-xl;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted) 40%, transparent) transparent;
+  }
+
+  /* Styled native range input. */
+  .range {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-2;
+    accent-color: var(--accent);
+  }
+  .range::-webkit-slider-thumb {
+    @apply size-4 appearance-none rounded-full border-2 border-white bg-accent shadow transition-transform;
+  }
+  .range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .range::-moz-range-thumb {
+    @apply size-4 rounded-full border-2 border-white bg-accent shadow;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Leaflet theming
+ * ------------------------------------------------------------------------- */
+.leaflet-container {
+  @apply font-sans;
+  background: var(--app-bg);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface-solid);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.leaflet-popup-content-wrapper {
+  @apply rounded-2xl border border-line p-0;
+}
+.leaflet-popup-content {
+  @apply m-0;
+}
+.leaflet-popup-content p {
+  margin: 0;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  @apply top-2 right-2 grid size-7 place-items-center rounded-full bg-black/30 text-white;
+  z-index: 2;
+}
+
+.leaflet-tooltip.measure-label {
+  @apply rounded-lg border-0 bg-surface-solid px-2 py-0.5 font-mono text-[11px] font-medium text-fg shadow-float;
+}
+.leaflet-tooltip.measure-label::before {
+  display: none;
+}
+
+.leaflet-control-attribution {
+  @apply rounded-tl-lg !bg-surface !text-[10px] !text-muted backdrop-blur;
+}
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
+}
+
+.leaflet-control-scale-line {
+  @apply border-fg/60 bg-surface font-mono text-[10px] text-fg backdrop-blur;
+}
+
+/* Custom marker (see components/map/markers.tsx). */
+.poi-marker {
+  background: none;
+  border: none;
+}
+
+.crosshair-cursor .leaflet-container,
+.crosshair-cursor .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * Print layout — see lib/print.ts. Elements with .no-print are hidden and
+ * .print-only elements appear while printing or exporting.
+ * ------------------------------------------------------------------------- */
+.print-only {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+}
+
+/* On-screen print sheet (body.printing): the map stage becomes an A4-shaped page. */
+body.printing {
+  background: #334155;
+}
+body.printing .no-print {
+  display: none !important;
+}
+body.printing .print-only {
+  display: block;
+}
+body.printing .map-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  margin: auto;
+  height: fit-content;
+  background: #fff;
+  color: #0f172a;
+  padding: 16px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  border-radius: 4px;
+}
+body.printing.print-landscape .map-stage {
+  width: 1040px;
+}
+body.printing.print-portrait .map-stage {
+  width: 718px;
+}
+body.printing .map-wrap {
+  position: static;
+}
+body.printing .print-map {
+  position: relative !important;
+  border: 1px solid #cbd5e1;
+}
+body.printing.print-landscape .print-map {
+  height: 560px !important;
+}
+body.printing.print-portrait .print-map {
+  height: 800px !important;
+}
+
+@media print {
+  body.printing {
+    background: #fff;
+  }
+  body.printing .map-stage {
+    position: static;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* Leaflet focuses markers on click; only show the ring for keyboard users. */
+.leaflet-marker-icon:focus:not(:focus-visible) {
+  outline: none;
+}
