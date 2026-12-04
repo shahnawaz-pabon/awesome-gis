@@ -9,7 +9,13 @@ export default defineConfig({
   base: "/awesome-gis/",
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      // The light player has no expression engine (no eval) and is much smaller.
+      "lottie-web": "lottie-web/build/player/lottie_light",
+      // lottie-react's "browser" field points at a UMD build that breaks React.lazy.
+      "lottie-react": "lottie-react/build/index.es.js",
+    },
   },
   build: {
     chunkSizeWarningLimit: 1200,
