@@ -1,1 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/awesome-gis/assets/location-pin.png"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/awesome-gis/logo192.png"/><link rel="manifest" href="/awesome-gis/manifest.json"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer"/><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin=""/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/><title>Awesome GIS</title><script defer="defer" src="/awesome-gis/static/js/main.08a3cd1e.js"></script><link href="/awesome-gis/static/css/main.278f8bad.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html><script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/awesome-gis/assets/location-pin.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Awesome GIS — interactive geospatial explorer for Bangladesh: measure, draw, buffer, radius search, statistics and print." />
+    <link rel="manifest" href="/awesome-gis/manifest.json" />
+    <title>Awesome GIS</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem("awesome-gis:theme") || "{}");
+          var mode = (saved.state && saved.state.mode) || "system";
+          var dark = mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/awesome-gis/assets/index-DrPoH34R.js"></script>
+    <link rel="modulepreload" crossorigin href="/awesome-gis/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/awesome-gis/assets/charts-BfPo1bDK.js">
+    <link rel="modulepreload" crossorigin href="/awesome-gis/assets/vendor-BP9_bkUO.js">
+    <link rel="modulepreload" crossorigin href="/awesome-gis/assets/leaflet-MFgOxlgp.js">
+    <link rel="modulepreload" crossorigin href="/awesome-gis/assets/turf-D1pBHRKl.js">
+    <link rel="stylesheet" crossorigin href="/awesome-gis/assets/vendor-B3LtnnQP.css">
+    <link rel="stylesheet" crossorigin href="/awesome-gis/assets/index-CUXo-zqk.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
