@@ -7,7 +7,7 @@ import { useMapSettingsStore, type WidgetId } from "@/store/mapSettingsStore";
 import { useThemeStore, type ThemeMode } from "@/store/themeStore";
 import { useUiStore } from "@/store/uiStore";
 import { BasemapGallery } from "./BasemapGallery";
-import { OverlayList } from "./OverlayList";
+import { LayerStack } from "./LayerStack";
 
 const WIDGETS: { id: WidgetId; label: string; description: string }[] = [
   { id: "legend", label: "Legend", description: "Explains visible layers" },
@@ -26,6 +26,14 @@ export function LayoutsPanel() {
 
   return (
     <div className="space-y-7">
+      <Section title="Layers">
+        <LayerStack />
+      </Section>
+
+      <Section title="Basemap">
+        <BasemapGallery />
+      </Section>
+
       <Section title="Appearance">
         <SegmentedControl<ThemeMode>
           value={mode}
@@ -36,14 +44,6 @@ export function LayoutsPanel() {
             { value: "system", label: "Auto", icon: <Monitor size={13} /> },
           ]}
         />
-      </Section>
-
-      <Section title="Basemap">
-        <BasemapGallery />
-      </Section>
-
-      <Section title="Layers">
-        <OverlayList />
       </Section>
 
       <Section title="Map widgets">

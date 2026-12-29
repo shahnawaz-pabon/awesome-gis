@@ -29,6 +29,8 @@ const defaults = {
     divisions: { visible: false, opacity: 1 },
     upazilas: { visible: false, opacity: 0.6 },
     rivers: { visible: false, opacity: 0.8 },
+    districts: { visible: false, opacity: 0.8 },
+    divisionAreas: { visible: true, opacity: 0.7 },
   } satisfies Record<OverlayId, OverlayState>,
   widgets: { scale: true, coordinates: true, minimap: true, legend: true } satisfies Record<WidgetId, boolean>,
 };
@@ -44,6 +46,19 @@ export const useMapSettingsStore = create<MapSettingsState>()(
       toggleWidget: (id) => set((s) => ({ widgets: { ...s.widgets, [id]: !s.widgets[id] } })),
       reset: () => set(defaults),
     }),
-    { name: "awesome-gis:map-settings", version: 1 }
+    {
+      name: "awesome-gis:map-settings",
+      version: 1,
+      // Settings saved before a layer or widget existed must still pick up its default.
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<MapSettingsState>;
+        return {
+          ...current,
+          ...saved,
+          overlays: { ...current.overlays, ...saved.overlays },
+          widgets: { ...current.widgets, ...saved.widgets },
+        };
+      },
+    }
   )
 );
