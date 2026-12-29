@@ -1,6 +1,6 @@
-import { House, LocateFixed, Maximize, Minimize, Minus, Plus, Printer } from "lucide-react";
+import { House, Maximize, Minimize, Minus, Plus, Printer } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { DEFAULT_CENTER, DEFAULT_ZOOM } from "@/config/map";
+import { useLocationStore } from "@/store/locationStore";
 import { useMapStore } from "@/store/mapStore";
 import { useUiStore } from "@/store/uiStore";
 
@@ -25,6 +25,7 @@ const Group = ({ children }: { children: ReactNode }) => (
 /** Floating navigation controls on the right edge of the map. */
 export function MapControls() {
   const map = useMapStore((s) => s.map);
+  const showMain = useLocationStore((s) => s.showMain);
   const openPrint = useUiStore((s) => s.setPrintDialogOpen);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -48,10 +49,7 @@ export function MapControls() {
         </ControlButton>
       </Group>
       <Group>
-        <ControlButton label="My location" onClick={() => map?.locate({ setView: true, maxZoom: 14 })}>
-          <LocateFixed size={18} />
-        </ControlButton>
-        <ControlButton label="Reset view" onClick={() => map?.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM, { duration: 1 })}>
+        <ControlButton label="Reset view" onClick={showMain}>
           <House size={18} />
         </ControlButton>
         <ControlButton label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={toggleFullscreen}>

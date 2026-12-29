@@ -5,6 +5,7 @@ import { TourCard } from "@/components/experience/TourCard";
 import { CoordinatesBar } from "@/components/map/controls/CoordinatesBar";
 import { EditBar } from "@/components/map/controls/EditBar";
 import { Legend } from "@/components/map/controls/Legend";
+import { LocationToggle } from "@/components/map/controls/LocationToggle";
 import { MapControls } from "@/components/map/controls/MapControls";
 import { MiniMap } from "@/components/map/controls/MiniMap";
 import { ToolHint } from "@/components/map/controls/ToolHint";
@@ -47,6 +48,11 @@ export function MapStage() {
               <ToolHint />
               <EditBar />
             </div>
+            {!mode && (
+              <div className="absolute top-4 left-4">
+                <LocationToggle />
+              </div>
+            )}
             <div className="absolute top-4 right-4">
               <MapControls />
             </div>

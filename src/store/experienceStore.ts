@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DEFAULT_CENTER, DEFAULT_ZOOM } from "@/config/map";
 import { TOUR_STOPS } from "@/data/tour";
 import { pickRounds } from "@/lib/quiz";
 import { useDataStore } from "./dataStore";
 import { useDrawStore } from "./drawStore";
+import { useLocationStore } from "./locationStore";
 import { useMapStore } from "./mapStore";
 import { toast } from "./toastStore";
 import { useToolStore } from "./toolStore";
@@ -43,7 +43,7 @@ function clearStage(alreadyRunning: boolean) {
   ui.setPresentation(false);
 }
 
-const home = () => useMapStore.getState().map?.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM, { duration: 1.2 });
+const home = () => useLocationStore.getState().showMain();
 
 export const useExperienceStore = create<ExperienceState>()(
   persist(

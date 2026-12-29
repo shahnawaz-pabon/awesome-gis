@@ -44,7 +44,8 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     art: "layers",
     steps: [
       "Switch between Explore, Tools, Statistics and Layouts in the navigation bar. Click the active one again to hide the panel.",
-      "Drag to pan, scroll or pinch to zoom, and use the buttons on the right for zoom, your location and resetting the view.",
+      "Drag to pan, scroll or pinch to zoom, and use the buttons on the right for zoom and resetting the view.",
+      "Click My location (or press L) to fly to where you are, and Main map to fly back.",
       "Click any marker to see details and the current weather there. Click a coloured area for facts about that division.",
       "Press Ctrl K (or Cmd K) to search for a place or run any command from the keyboard.",
     ],
@@ -202,6 +203,7 @@ export const SHORTCUTS: { keys: string[]; action: string }[] = [
   { keys: ["M", "D", "R", "B"], action: "Measure / Draw / Radius / Buffer" },
   { keys: ["Ctrl", "K"], action: "Search or run a command" },
   { keys: ["G", "Q"], action: "Guided tour / District quiz" },
+  { keys: ["L"], action: "My location / Main map" },
   { keys: ["/"], action: "Focus search" },
   { keys: ["P"], action: "Print & export" },
   { keys: ["T"], action: "Toggle theme" },

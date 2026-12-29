@@ -3,6 +3,7 @@ import { NAV_ITEMS } from "@/components/layout/navigation";
 import { useDrawStore } from "@/store/drawStore";
 import { useExperienceStore } from "@/store/experienceStore";
 import { useHelpStore } from "@/store/helpStore";
+import { useLocationStore } from "@/store/locationStore";
 import { useThemeStore } from "@/store/themeStore";
 import { useToolStore, type ToolId } from "@/store/toolStore";
 import { useUiStore } from "@/store/uiStore";
@@ -21,6 +22,7 @@ export function useGlobalShortcuts() {
       "?": () => useHelpStore.getState().openHelp(),
       h: () => useHelpStore.getState().openHelp(),
       f: () => ui().setPresentation(!ui().presentation),
+      l: () => useLocationStore.getState().toggle(),
       g: () => useExperienceStore.getState().startTour(),
       q: () => useExperienceStore.getState().startQuiz(),
       escape: () => {
