@@ -4,14 +4,16 @@ import { useRef, useState } from "react";
 import { poiColor } from "@/components/map/markers";
 import { PoiIcon } from "@/components/map/PoiIcon";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { LottieAnimation, type LottieName } from "@/components/ui/LottieAnimation";
 import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
+import { CATEGORY_COLORS } from "@/config/palette";
 import { places } from "@/data/datasets";
 import { useHotkeys } from "@/hooks/useHotkeys";
 import { cn } from "@/lib/cn";
-import { useMapSettingsStore } from "@/store/mapSettingsStore";
-import { useMapStore } from "@/store/mapStore";
-import type { Poi, PoiKind } from "@/types/geo";
+import { useExperienceStore } from "@/store/experienceStore";
+import type { Poi } from "@/types/geo";
+import { focusPoi } from "./focusPoi";
 import { useSearch, type SearchFilter } from "./useSearch";
 
 const FILTERS: { value: SearchFilter; label: string }[] = [
@@ -21,21 +23,6 @@ const FILTERS: { value: SearchFilter; label: string }[] = [
   { value: "division", label: "Divisions" },
   { value: "upazila", label: "Upazilas" },
 ];
-
-const overlayFor: Record<PoiKind, "places" | "cities" | "divisions" | "upazilas"> = {
-  place: "places",
-  city: "cities",
-  division: "divisions",
-  upazila: "upazilas",
-};
-
-/** Flies to a result and makes sure its layer is switched on. */
-function focusPoi(poi: Poi) {
-  const settings = useMapSettingsStore.getState();
-  const overlay = overlayFor[poi.kind];
-  if (!settings.overlays[overlay].visible) settings.setOverlay(overlay, { visible: true });
-  useMapStore.getState().flyTo(poi.position, poi.kind === "upazila" ? 11 : 12);
-}
 
 export function ExplorePanel() {
   const [query, setQuery] = useState("");
@@ -49,15 +36,15 @@ export function ExplorePanel() {
     <div className="space-y-6">
       <div className="space-y-3">
         <div className="group relative">
-          <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-muted group-focus-within:text-accent" />
+          <Search size={16} className="absolute top-1/2 left-3.5 -translate-y-1/2 text-muted group-focus-within:text-accent" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Bangladesh…"
-            className="h-11 w-full rounded-xl border border-line bg-surface-2/60 pr-16 pl-9 text-sm outline-none transition-all placeholder:text-muted focus:border-accent focus:bg-surface-solid focus:ring-4 focus:ring-accent/15"
+            className="h-11 w-full rounded-full border border-line bg-surface-2/60 pr-12 pl-10 text-sm outline-none transition-all placeholder:text-muted focus:border-accent focus:bg-surface-solid focus:ring-4 focus:ring-accent/15"
           />
-          <span className="absolute top-1/2 right-3 -translate-y-1/2">
+          <span className="absolute top-1/2 right-3.5 -translate-y-1/2">
             {query ? (
               <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="text-muted hover:text-fg">
                 <X size={16} />
@@ -76,8 +63,8 @@ export function ExplorePanel() {
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-all",
                 filter === f.value
-                  ? "border-transparent bg-fg text-app"
-                  : "border-line text-muted hover:border-fg/30 hover:text-fg"
+                  ? "border-accent bg-accent/12 text-accent"
+                  : "border-line text-muted hover:border-accent hover:text-accent"
               )}
             >
               {f.label}
@@ -86,7 +73,12 @@ export function ExplorePanel() {
         </div>
       </div>
 
-      {!query && filter === "all" && <FeaturedPlaces />}
+      {!query && filter === "all" && (
+        <>
+          <Discover />
+          <FeaturedPlaces />
+        </>
+      )}
 
       <Section title={query ? `${total} result${total === 1 ? "" : "s"}` : "Browse"}>
         {results.length ? (
@@ -137,10 +129,35 @@ function ResultRow({ poi }: { poi: Poi }) {
   );
 }
 
+function Discover() {
+  const startTour = useExperienceStore((s) => s.startTour);
+  const startQuiz = useExperienceStore((s) => s.startQuiz);
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <DiscoverCard art="route" title="Guided tour" text="Fly over 9 landmarks" onClick={startTour} />
+      <DiscoverCard art="compass" title="District quiz" text="Find 8 of 64 districts" onClick={startQuiz} />
+    </div>
+  );
+}
+
+function DiscoverCard({ art, title, text, onClick }: { art: LottieName; title: string; text: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="logo-tile group rounded-2xl p-3 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-glow focus-visible:outline-2 focus-visible:outline-accent"
+    >
+      <LottieAnimation name={art} className="mx-auto size-24" />
+      <span className="mt-1 block text-sm font-bold group-hover:text-accent">{title}</span>
+      <span className="block text-xs text-muted">{text}</span>
+    </button>
+  );
+}
+
 function FeaturedPlaces() {
   return (
     <Section title="Featured places">
-      <div className="scrollbar-thin -mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2">
+      <div className="scrollbar-thin -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2">
         {places.map((place) => (
           <motion.button
             key={place.id}
@@ -152,7 +169,7 @@ function FeaturedPlaces() {
             style={{
               background: place.picture
                 ? `linear-gradient(to top, rgb(0 0 0 / .75), transparent 60%), center/cover url("${place.picture}")`
-                : `linear-gradient(to top, rgb(0 0 0 / .55), transparent), linear-gradient(135deg, ${poiColor("place")}, #7c2d12)`,
+                : `linear-gradient(to top, rgb(0 0 0 / .55), transparent), linear-gradient(135deg, ${CATEGORY_COLORS[place.category]}, ${poiColor("division")})`,
             }}
           >
             <span className="absolute top-2 left-2 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium backdrop-blur">
