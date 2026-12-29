@@ -19,6 +19,7 @@ export function PlacesLayer({ opacity }: { opacity: number }) {
               poi={place}
               badge={place.category}
               picture={place.picture}
+              credit={place.credit}
               description={place.description}
               link={place.link}
             />

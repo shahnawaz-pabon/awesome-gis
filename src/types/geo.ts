@@ -16,11 +16,19 @@ export interface Poi {
 
 export type PlaceCategory = "Historical" | "Natural" | "Religious" | "Cultural";
 
+export interface PhotoCredit {
+  author: string;
+  license: string;
+  url: string;
+}
+
 export interface Place extends Poi {
   kind: "place";
   category: PlaceCategory;
   description: string;
-  picture?: string;
+  picture: string;
+  /** Photo attribution, required by the Creative Commons licences. */
+  credit: PhotoCredit;
   link: string;
 }
 

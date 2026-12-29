@@ -1,12 +1,14 @@
 import { ExternalLink, Radius, Ruler } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { WeatherRow } from "@/components/weather/WeatherRow";
+import { cn } from "@/lib/cn";
 import { formatCoord } from "@/lib/format";
 import { useMapStore } from "@/store/mapStore";
 import { useToolStore } from "@/store/toolStore";
 import { useUiStore } from "@/store/uiStore";
-import type { Poi } from "@/types/geo";
+import type { PhotoCredit as PhotoCreditInfo, Poi } from "@/types/geo";
 import { poiColor } from "../markers";
 import { PoiIcon } from "../PoiIcon";
 
@@ -14,13 +16,14 @@ interface PoiPopupProps {
   poi: Poi;
   badge: string;
   picture?: string;
+  credit?: PhotoCreditInfo;
   description?: string;
   link?: string;
   details?: { label: string; value: ReactNode }[];
 }
 
 /** Rich popup card shared by every point layer, with quick-start analysis actions. */
-export function PoiPopup({ poi, badge, picture, description, link, details = [] }: PoiPopupProps) {
+export function PoiPopup({ poi, badge, picture, credit, description, link, details = [] }: PoiPopupProps) {
   const color = poiColor(poi.kind);
 
   const startTool = (tool: "measure" | "radius") => {
@@ -48,7 +51,8 @@ export function PoiPopup({ poi, badge, picture, description, link, details = [] 
             <PoiIcon kind={poi.kind} size={40} />
           </div>
         )}
-        <div className="absolute bottom-2 left-3">
+        {credit && <PhotoCredit credit={credit} />}
+        <div className={cn("absolute left-3", credit ? "top-2.5" : "bottom-2")}>
           <Badge color="#fff">{badge}</Badge>
         </div>
       </div>

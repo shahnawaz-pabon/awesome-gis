@@ -36,9 +36,6 @@ export const DIVISION_COLORS: Record<string, string> = {
   Mymensingh: "#c026d3",
 };
 
-/** Card backgrounds for places without a photo. */
-export const CATEGORY_COLORS = { Historical: "#4338ca", Cultural: "#a21caf", Religious: "#0369a1", Natural: "#0f766e" } as const;
-
 export const QUIZ_COLORS = { idle: "#4f46e5", correct: "#16a34a", wrong: "#e11d48" } as const;
 
 export const LOCATION_COLOR = "#2563eb";

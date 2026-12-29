@@ -15,7 +15,8 @@ export function TourLayer() {
 
   useEffect(() => {
     // Aim below the stop, so its marker ends up above the tour card.
-    const target = map.project(stop.position, stop.zoom).add([0, map.getSize().y * 0.18]);
+    const { x, y } = map.getSize();
+    const target = map.project(stop.position, stop.zoom).add([0, y * (x < 640 ? 0.28 : 0.18)]);
     map.flyTo(map.unproject(target, stop.zoom), stop.zoom, { duration: 3 });
   }, [map, stop]);
 

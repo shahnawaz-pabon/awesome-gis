@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ExternalLink, Pause, Play, X } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { IconButton } from "@/components/ui/IconButton";
-import { LottieAnimation } from "@/components/ui/LottieAnimation";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { WeatherRow } from "@/components/weather/WeatherRow";
 import { TOUR_STOPS } from "@/data/tour";
 import { useHotkeys } from "@/hooks/useHotkeys";
@@ -14,6 +14,11 @@ const STOP_MS = 11_000;
 export function TourCard() {
   const { stop, playing, goTo, setPlaying, exit } = useExperienceStore();
   const place = TOUR_STOPS[stop];
+
+  // Load the next photo early so it is there when the stop changes.
+  useEffect(() => {
+    new Image().src = TOUR_STOPS[(stop + 1) % TOUR_STOPS.length].picture;
+  }, [stop]);
 
   useEffect(() => {
     if (!playing) return;
@@ -35,7 +40,7 @@ export function TourCard() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 40 }}
       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-      className="glass pointer-events-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-surface-solid"
+      className="glass pointer-events-auto w-full max-w-3xl overflow-hidden rounded-3xl bg-surface-solid"
     >
       <div className="flex gap-1 px-4 pt-3">
         {TOUR_STOPS.map((s, i) => (
@@ -56,7 +61,7 @@ export function TourCard() {
       </div>
 
       {/* Fixed height, so the card doesn't resize from stop to stop. */}
-      <div className="h-[268px] overflow-hidden sm:h-[212px]">
+      <div className="h-[356px] overflow-hidden sm:h-[236px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={place.id}
@@ -64,14 +69,18 @@ export function TourCard() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="flex h-full gap-4 px-4 pt-2 pb-3"
+            className="flex h-full flex-col gap-3 px-4 pt-2 pb-3 sm:flex-row sm:gap-4"
           >
-            <div className="logo-tile relative hidden w-44 shrink-0 place-items-center overflow-hidden rounded-2xl sm:grid">
-              {place.picture ? (
-                <img src={place.picture} alt="" className="absolute inset-0 size-full object-cover" />
-              ) : (
-                <LottieAnimation name="compass" className="size-28" />
-              )}
+            <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-surface-2 sm:h-full sm:w-72">
+              <motion.img
+                src={place.picture}
+                alt={place.name}
+                className="absolute inset-0 size-full object-cover"
+                initial={{ scale: 1.12 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: STOP_MS / 1000, ease: "linear" }}
+              />
+              <PhotoCredit credit={place.credit} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <p className="eyebrow">
@@ -79,7 +88,7 @@ export function TourCard() {
               </p>
               <h2 className="text-xl leading-tight font-bold">{place.name}</h2>
               <div className="min-h-0 flex-1">
-                <p className="line-clamp-4 text-sm leading-relaxed text-muted">{place.description}</p>
+                <p className="line-clamp-3 text-sm sm:line-clamp-5 leading-relaxed text-muted">{place.description}</p>
               </div>
               <WeatherRow position={place.position} />
             </div>
