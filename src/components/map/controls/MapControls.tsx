@@ -11,7 +11,7 @@ function ControlButton({ label, onClick, children }: { label: string; onClick: (
       title={label}
       aria-label={label}
       onClick={onClick}
-      className="grid size-10 place-items-center text-muted transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-surface-2 hover:text-accent active:scale-90"
+      className="grid size-10 place-items-center text-muted transition-colors hover:bg-surface-2 hover:text-accent active:scale-90"
     >
       {children}
     </button>
@@ -19,7 +19,7 @@ function ControlButton({ label, onClick, children }: { label: string; onClick: (
 }
 
 const Group = ({ children }: { children: ReactNode }) => (
-  <div className="glass flex flex-col divide-y divide-line overflow-hidden rounded-xl">{children}</div>
+  <div className="glass flex flex-col divide-y divide-line overflow-hidden rounded-full">{children}</div>
 );
 
 /** Floating navigation controls on the right edge of the map. */

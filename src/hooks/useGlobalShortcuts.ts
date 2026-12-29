@@ -1,5 +1,7 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { NAV_ITEMS } from "@/components/layout/navigation";
+import { useDrawStore } from "@/store/drawStore";
+import { useExperienceStore } from "@/store/experienceStore";
 import { useHelpStore } from "@/store/helpStore";
 import { useThemeStore } from "@/store/themeStore";
 import { useToolStore, type ToolId } from "@/store/toolStore";
@@ -19,9 +21,14 @@ export function useGlobalShortcuts() {
       "?": () => useHelpStore.getState().openHelp(),
       h: () => useHelpStore.getState().openHelp(),
       f: () => ui().setPresentation(!ui().presentation),
+      g: () => useExperienceStore.getState().startTour(),
+      q: () => useExperienceStore.getState().startQuiz(),
       escape: () => {
-        if (useHelpStore.getState().open) useHelpStore.getState().closeHelp();
+        if (ui().paletteOpen) ui().setPaletteOpen(false);
+        else if (useHelpStore.getState().open) useHelpStore.getState().closeHelp();
         else if (ui().printDialogOpen) ui().setPrintDialogOpen(false);
+        else if (useDrawStore.getState().editingId) useDrawStore.getState().cancelEdit();
+        else if (useExperienceStore.getState().mode) useExperienceStore.getState().exit();
         else if (tools().activeTool) tools().setActiveTool(null);
         else if (ui().presentation) ui().setPresentation(false);
       },
@@ -37,4 +44,17 @@ export function useGlobalShortcuts() {
   }, []);
 
   useHotkeys(bindings);
+
+  // Works while typing too, so it can't go through useHotkeys.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const ui = useUiStore.getState();
+        ui.setPaletteOpen(!ui.paletteOpen);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 }

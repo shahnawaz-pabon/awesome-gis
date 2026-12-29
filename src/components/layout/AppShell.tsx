@@ -1,29 +1,27 @@
-import { AnimatePresence, motion } from "motion/react";
 import { useUiStore } from "@/store/uiStore";
 import { MapStage } from "./MapStage";
+import { NavPills } from "./NavPills";
 import { SidePanel } from "./SidePanel";
-import { Sidebar } from "./Sidebar";
+import { TopBar } from "./TopBar";
 
-/** Top-level layout: activity rail | content panel | map. */
+/**
+ * Top-level layout: top bar above a panel card and the framed map.
+ * Don't animate transforms here: the print sheet is position:fixed inside it.
+ */
 export function AppShell() {
   const presentation = useUiStore((s) => s.presentation);
   return (
-    <div className="print-area fixed inset-0 flex">
-      <AnimatePresence initial={false}>
-        {!presentation && (
-          <motion.div
-            className="relative flex"
-            initial={{ x: -80, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: -80, opacity: 0 }}
-            transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-          >
-            <Sidebar />
-            <SidePanel />
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <MapStage />
+    <div className="print-area washes fixed inset-0 flex flex-col">
+      {!presentation && <TopBar />}
+      <div className={presentation ? "relative flex min-h-0 flex-1" : "relative m-3 flex min-h-0 flex-1"}>
+        {!presentation && <SidePanel />}
+        <MapStage />
+      </div>
+      {!presentation && (
+        <nav aria-label="Sections" className="no-print z-[1100] px-3 pb-3 lg:hidden">
+          <NavPills id="nav-bottom" stacked className="bg-surface-solid" />
+        </nav>
+      )}
     </div>
   );
 }

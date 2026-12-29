@@ -1,5 +1,7 @@
+import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { SplashScreen } from "@/components/feedback/SplashScreen";
+import { CommandPalette } from "@/components/command/CommandPalette";
 import { HelpDialog } from "@/components/help/HelpDialog";
 import { Toaster } from "@/components/feedback/Toaster";
 import { AppShell } from "@/components/layout/AppShell";
@@ -18,12 +20,13 @@ export default function App() {
   }, [load]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AppShell />
       <PrintDialog />
       <HelpDialog />
+      <CommandPalette />
       <Toaster />
       <SplashScreen />
-    </>
+    </MotionConfig>
   );
 }

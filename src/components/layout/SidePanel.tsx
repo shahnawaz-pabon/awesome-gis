@@ -29,14 +29,14 @@ export function SidePanel() {
       {panelOpen && (
         <motion.aside
           key="panel"
-          initial={{ width: 0, opacity: 0 }}
-          animate={{ width: "var(--panel-width)", opacity: 1 }}
-          exit={{ width: 0, opacity: 0 }}
+          initial={{ width: 0, marginRight: 0, opacity: 0 }}
+          animate={{ width: "var(--panel-width)", marginRight: 12, opacity: 1 }}
+          exit={{ width: 0, marginRight: 0, opacity: 0 }}
           transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-          className="glass no-print absolute inset-y-0 left-16 z-[1050] overflow-hidden rounded-none border-y-0 border-l-0 [--panel-width:min(360px,calc(100vw-4rem))] md:relative md:left-0"
+          className="glass no-print absolute inset-y-0 left-0 z-[1050] shrink-0 overflow-hidden rounded-[22px] [--panel-width:min(372px,calc(100vw-1.5rem))] md:relative"
         >
           <div className="flex h-full w-[var(--panel-width)] flex-col">
-            <header className="flex items-start justify-between gap-2 px-5 pt-5 pb-3">
+            <header className="flex items-start justify-between gap-2 px-5 pt-5 pb-4">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={nav.id}
@@ -45,7 +45,7 @@ export function SidePanel() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <h2 className="text-lg font-semibold tracking-tight">{nav.label}</h2>
+                  <h2 className="text-2xl font-bold tracking-tight">{nav.label}</h2>
                   <p className="text-xs text-muted">{nav.description}</p>
                 </motion.div>
               </AnimatePresence>
@@ -57,10 +57,10 @@ export function SidePanel() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePanel}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 12 }}
-                  transition={{ duration: 0.22 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
                 >
                   <Panel />
                 </motion.div>
