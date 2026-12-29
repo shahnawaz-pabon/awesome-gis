@@ -7,7 +7,6 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LottieAnimation, type LottieName } from "@/components/ui/LottieAnimation";
 import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
-import { CATEGORY_COLORS } from "@/config/palette";
 import { places } from "@/data/datasets";
 import { useHotkeys } from "@/hooks/useHotkeys";
 import { cn } from "@/lib/cn";
@@ -135,7 +134,7 @@ function Discover() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <DiscoverCard art="route" title="Guided tour" text="Fly over 9 landmarks" onClick={startTour} />
-      <DiscoverCard art="compass" title="District quiz" text="Find 8 of 64 districts" onClick={startQuiz} />
+      <DiscoverCard art="trophy" title="District quiz" text="Find 8 of 64 districts" onClick={startQuiz} />
     </div>
   );
 }
@@ -167,9 +166,7 @@ function FeaturedPlaces() {
             onClick={() => focusPoi(place)}
             className="relative h-32 w-44 shrink-0 snap-start overflow-hidden rounded-2xl text-left text-white shadow-md"
             style={{
-              background: place.picture
-                ? `linear-gradient(to top, rgb(0 0 0 / .75), transparent 60%), center/cover url("${place.picture}")`
-                : `linear-gradient(to top, rgb(0 0 0 / .55), transparent), linear-gradient(135deg, ${CATEGORY_COLORS[place.category]}, ${poiColor("division")})`,
+              background: `linear-gradient(to top, rgb(0 0 0 / .75), transparent 60%), center/cover url("${place.picture}")`,
             }}
           >
             <span className="absolute top-2 left-2 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium backdrop-blur">

@@ -5,6 +5,7 @@ import { ExplorePanel } from "@/components/panels/explore/ExplorePanel";
 import { LayoutsPanel } from "@/components/panels/layouts/LayoutsPanel";
 import { StatisticsPanel } from "@/components/panels/statistics/StatisticsPanel";
 import { ToolsPanel } from "@/components/panels/tools/ToolsPanel";
+import { LottieAnimation } from "@/components/ui/LottieAnimation";
 import { IconButton } from "@/components/ui/IconButton";
 import { useUiStore, type PanelId } from "@/store/uiStore";
 import { NAV_ITEMS } from "./navigation";
@@ -36,7 +37,7 @@ export function SidePanel() {
           className="glass no-print absolute inset-y-0 left-0 z-[1050] shrink-0 overflow-hidden rounded-[22px] [--panel-width:min(372px,calc(100vw-1.5rem))] md:relative"
         >
           <div className="flex h-full w-[var(--panel-width)] flex-col">
-            <header className="flex items-start justify-between gap-2 px-5 pt-5 pb-4">
+            <header className="flex items-start justify-between gap-2 px-5 pt-3 pb-3">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={nav.id}
@@ -44,9 +45,13 @@ export function SidePanel() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
+                  className="flex items-center gap-3"
                 >
+                  <LottieAnimation name={nav.art} className="size-18 shrink-0" />
+                  <div>
                   <h2 className="text-2xl font-bold tracking-tight">{nav.label}</h2>
                   <p className="text-xs text-muted">{nav.description}</p>
+                  </div>
                 </motion.div>
               </AnimatePresence>
               <IconButton label="Close panel" size="sm" onClick={() => setPanelOpen(false)}>

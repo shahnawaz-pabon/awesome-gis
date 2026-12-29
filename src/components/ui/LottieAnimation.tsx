@@ -4,6 +4,7 @@ import { lazy, Suspense, useRef } from "react";
 import chart from "@/assets/lottie/chart.json";
 import compass from "@/assets/lottie/compass.json";
 import layers from "@/assets/lottie/layers.json";
+import logo from "@/assets/lottie/logo.json";
 import pen from "@/assets/lottie/pen.json";
 import pin from "@/assets/lottie/pin.json";
 import print from "@/assets/lottie/print.json";
@@ -22,6 +23,7 @@ const animations = {
   chart,
   compass,
   layers,
+  logo,
   pen,
   pin,
   print,

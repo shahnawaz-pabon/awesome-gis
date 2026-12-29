@@ -31,7 +31,7 @@ export function SplashScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <LottieAnimation name="layers" className="size-52" />
+            <LottieAnimation name="logo" className="size-52" />
             <h1 className="wordmark text-4xl font-bold tracking-tight">
               AWESOME GIS
             </h1>
