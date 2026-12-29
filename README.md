@@ -30,7 +30,7 @@
 - Accent-insensitive search across places, cities, division HQs and all 463 upazilas
 - Featured heritage and natural sites with rich popups
 - Current weather in every marker popup (Open-Meteo)
-- View your current location
+- One button to switch between your location and the main map
 
 **Tools**
 - **Measure**: road distance and travel time by car, bike or on foot (OpenStreetMap routing via OSRM), or straight-line distance with bearing. Works between two or more markers or map points, with a label on each leg. Clicks snap to markers.
@@ -43,7 +43,7 @@
 - Dataset overview, a live "in the current view" summary, and charts of city population (click a bar to fly there), upazilas per division and places by category, plus a summary of your drawn layers
 
 **Layouts**
-- Light, dark and system themes
+- Light, dark and system themes; every basemap has a dark version
 - A basemap gallery with live previews: Adaptive (follows the theme), OpenStreetMap, Humanitarian, Esri Streets, Satellite and Topographic
 - Layers shown as an isometric stack, with toggles and opacity
 - Administrative boundaries: 8 divisions, 64 districts and 463 upazilas
@@ -102,6 +102,7 @@ docker compose up --build   # http://localhost:8080/awesome-gis/
 | `M` `D` `R` `B` | Measure / Draw / Radius / Buffer tool |
 | `Ctrl`/`Cmd` + `K` | Command palette |
 | `G` / `Q` | Guided tour / District quiz |
+| `L` | My location / Main map |
 | `P` | Print and export |
 | `?` / `H` | Open the user guide |
 | `T` | Toggle theme |
@@ -141,4 +142,5 @@ Every push to `development` runs `.github/workflows/deploy.yml`. It tests, build
 
 - [The Humanitarian Data Exchange](https://data.humdata.org/group/bgd)
 - [Digital Maps & Geospatial Data](https://maps.princeton.edu/)
+- Landmark photos in `public/places` are from Wikimedia Commons; authors and licences are in `src/data/places.ts` and shown on each photo
 - `bd-districts.geojson` and `bd-divisions.geojson` are dissolved from the upazila boundaries and simplified with [mapshaper](https://mapshaper.org), using the current names in `src/lib/admin.ts`
