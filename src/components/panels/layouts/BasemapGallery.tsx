@@ -33,11 +33,11 @@ export function BasemapGallery() {
           >
             <span
               className={cn(
-                "relative block aspect-square overflow-hidden rounded-xl border-2 bg-surface-2 bg-cover bg-center transition-all",
+                "relative block aspect-square overflow-hidden rounded-xl border-2 bg-surface-2 transition-all",
                 active ? "border-accent shadow-lg shadow-accent/25" : "border-transparent group-hover:border-line"
               )}
-              style={{ backgroundImage: `url("${preview}")` }}
             >
+              <span className={cn("absolute inset-0 bg-cover bg-center", `tiles-${b.id}`)} style={{ backgroundImage: `url("${preview}")` }} />
               {active && (
                 <motion.span
                   initial={{ scale: 0 }}

@@ -14,7 +14,9 @@ export function BasemapLayer() {
   const basemap = resolveBasemap(id, useIsDark());
   return (
     <TileLayer
-      key={basemap.url}
+      key={`${basemap.url}-${mode === "tour"}`}
+      // Darkened in dark mode (see styles/index.css), except on the tour.
+      className={mode === "tour" ? undefined : `tiles-${basemap.id}`}
       url={basemap.url}
       attribution={basemap.attribution}
       subdomains={basemap.subdomains ?? "abc"}

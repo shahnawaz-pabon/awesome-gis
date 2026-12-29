@@ -216,6 +216,22 @@
   @apply border-fg/60 bg-surface font-mono text-[10px] text-fg backdrop-blur;
 }
 
+/* Dark mode for every basemap. Only the Esri canvas has dark tiles, and those are
+ * mid-grey, so they are deepened to navy; the street
+ * styles are inverted, and relief and imagery are dimmed. */
+.dark .tiles-auto {
+  filter: sepia(0.55) hue-rotate(185deg) saturate(1.7) brightness(0.8) contrast(1.05);
+}
+.dark :is(.tiles-streets, .tiles-humanitarian, .tiles-esri-streets) {
+  filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.8) contrast(0.95);
+}
+.dark .tiles-satellite {
+  filter: brightness(0.55) saturate(0.8);
+}
+.dark .tiles-topo {
+  filter: brightness(0.36) saturate(0.75) contrast(1.1);
+}
+
 /* Custom marker (see components/map/markers.tsx). */
 .poi-marker {
   background: none;

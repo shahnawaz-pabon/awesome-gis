@@ -41,7 +41,7 @@ export function MiniMap() {
         keyboard={false}
         boxZoom={false}
       >
-        <TileLayer key={basemap.url} url={basemap.url} subdomains={basemap.subdomains ?? "abc"} />
+        <TileLayer key={basemap.url} className="tiles-auto" url={basemap.url} subdomains={basemap.subdomains ?? "abc"} />
         <Rectangle bounds={bounds} pathOptions={rectStyle} eventHandlers={{ click: () => map?.fitBounds(bounds) }} />
         <Follow bounds={bounds} zoom={zoom} />
         <ClickToPan />
