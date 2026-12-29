@@ -1,6 +1,7 @@
 import { ExternalLink, Radius, Ruler } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { WeatherRow } from "@/components/weather/WeatherRow";
 import { formatCoord } from "@/lib/format";
 import { useMapStore } from "@/store/mapStore";
 import { useToolStore } from "@/store/toolStore";
@@ -57,6 +58,7 @@ export function PoiPopup({ poi, badge, picture, description, link, details = [] 
           {poi.subtitle && <p className="text-xs text-muted">{poi.subtitle}</p>}
         </div>
         {description && <p className="line-clamp-4 text-xs leading-relaxed text-muted">{description}</p>}
+        <WeatherRow position={poi.position} />
         <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
           {details.map((d) => (
             <div key={d.label}>
@@ -99,7 +101,7 @@ function PopupAction({ onClick, icon, children }: { onClick: () => void; icon: R
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 rounded-lg bg-surface-2 px-2 py-1.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-fg"
+      className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-fg"
     >
       {icon}
       {children}
