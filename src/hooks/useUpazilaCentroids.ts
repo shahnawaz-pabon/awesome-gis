@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { divisionAliases } from "@/data/datasets";
+import { districtName, divisionName } from "@/lib/admin";
 import { featureCenter } from "@/lib/geo";
 import { useDataStore } from "@/store/dataStore";
 import type { Poi } from "@/types/geo";
@@ -15,14 +15,15 @@ export function useUpazilaCentroids(): UpazilaPoi[] {
   return useMemo(
     () =>
       upazilas?.features.map((f, i) => {
-        const division = divisionAliases[f.properties.NAME_1] ?? f.properties.NAME_1;
+        const division = divisionName(f.properties);
+        const district = districtName(f.properties);
         return {
           id: `upazila-${i}`,
           kind: "upazila" as const,
           name: f.properties.NAME_4,
-          subtitle: `${f.properties.NAME_2}, ${division}`,
+          subtitle: `${district}, ${division}`,
           division,
-          district: f.properties.NAME_2,
+          district,
           position: featureCenter(f),
         };
       }) ?? [],

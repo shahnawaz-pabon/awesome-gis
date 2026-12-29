@@ -34,10 +34,6 @@ export const allPois: Poi[] = [...places, ...cities, ...divisions];
 export const remoteDatasets = {
   upazilas: "data/bd-upazilas.geojson",
   rivers: "data/bd-rivers.geojson",
+  districts: "data/bd-districts.geojson",
+  divisionAreas: "data/bd-divisions.geojson",
 } as const;
-
-/** The upazila dataset uses pre-2010 spellings; map them to the current ones. */
-export const divisionAliases: Record<string, string> = {
-  Barisal: "Barishal",
-  Chittagong: "Chattogram",
-};

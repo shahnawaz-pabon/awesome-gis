@@ -1,4 +1,4 @@
-import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Geometry } from "geojson";
+import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Geometry, Polygon } from "geojson";
 
 /** [latitude, longitude] — the order Leaflet expects. */
 export type LatLngTuple = [number, number];
@@ -45,6 +45,14 @@ export interface UpazilaProps {
 }
 
 export type UpazilaCollection = FeatureCollection<MultiPolygon, UpazilaProps>;
+export interface DistrictProps {
+  district: string;
+  division: string;
+}
+
+type Areal = MultiPolygon | Polygon;
+export type DistrictCollection = FeatureCollection<Areal, DistrictProps>;
+export type DivisionCollection = FeatureCollection<Areal, { division: string }>;
 export type RiverCollection = FeatureCollection<MultiLineString, Record<string, unknown>>;
 
 export type DrawShape = "Polygon" | "Rectangle" | "Line" | "Circle" | "Marker";

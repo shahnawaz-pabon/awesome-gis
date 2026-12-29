@@ -3,9 +3,10 @@ import { useMemo } from "react";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { StatTile } from "@/components/ui/StatTile";
-import { cities, divisionAliases, divisions, places } from "@/data/datasets";
+import { cities, divisions, places } from "@/data/datasets";
 import { BRAND, OVERLAY_COLORS } from "@/config/palette";
 import { useViewportStats } from "@/hooks/useViewportStats";
+import { divisionName } from "@/lib/admin";
 import { featureMetrics, totalLengthKm } from "@/lib/geo";
 import { formatArea, formatCompact, formatDistance, formatNumber } from "@/lib/format";
 import { useDataStore } from "@/store/dataStore";
@@ -26,7 +27,7 @@ export function StatisticsPanel() {
     if (!upazilas) return [];
     const counts = new Map<string, number>();
     upazilas.features.forEach((f) => {
-      const name = divisionAliases[f.properties.NAME_1] ?? f.properties.NAME_1;
+      const name = divisionName(f.properties);
       counts.set(name, (counts.get(name) ?? 0) + 1);
     });
     return [...counts].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
@@ -110,7 +111,6 @@ export function StatisticsPanel() {
         ) : (
           <div className="h-40 animate-pulse rounded-xl bg-surface-2" />
         )}
-        <p className="text-[11px] text-muted">Boundary data predates the Rangpur (2010) and Mymensingh (2015) divisions.</p>
       </Section>
 
       <Section title="Places by category">
