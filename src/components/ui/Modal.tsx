@@ -15,7 +15,7 @@ interface ModalProps {
   className?: string;
 }
 
-const widths = { md: "max-w-md", lg: "max-w-3xl" };
+const widths = { md: "max-w-md", lg: "max-w-4xl" };
 
 /** Animated, backdrop-dismissable dialog shell shared by Print and Help. */
 export function Modal({ open, onClose, title, description, children, footer, size = "md", className }: ModalProps) {
@@ -24,7 +24,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     <AnimatePresence>
       {open && (
         <motion.div
-          className="no-print fixed inset-0 z-[3000] grid place-items-center bg-black/40 p-4 backdrop-blur-sm"
+          className="no-print fixed inset-0 z-[3000] grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/45 p-3 backdrop-blur-sm sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -34,7 +34,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className={cn("glass flex max-h-[90dvh] w-full flex-col rounded-3xl bg-surface-solid p-6", widths[size], className)}
+            className={cn("glass flex max-h-[90dvh] w-full flex-col rounded-3xl bg-surface-solid p-4 sm:p-6", widths[size], className)}
             initial={{ scale: 0.92, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.95, y: 10, opacity: 0 }}
@@ -43,7 +43,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
           >
             <div className="mb-5 flex shrink-0 items-start justify-between gap-4">
               <div>
-                <h2 id={titleId} className="text-lg font-semibold">
+                <h2 id={titleId} className="text-xl font-bold">
                   {title}
                 </h2>
                 {description && <p className="text-xs text-muted">{description}</p>}
