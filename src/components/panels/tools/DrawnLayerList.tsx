@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Eye, EyeOff, Focus, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Focus, Trash2, Waypoints } from "lucide-react";
 import { useState } from "react";
 import { geoJSON } from "leaflet";
 import { ColorSwatches } from "@/components/ui/ColorSwatches";
@@ -9,7 +9,11 @@ import { featureMetrics } from "@/lib/geo";
 import { formatArea, formatDistance } from "@/lib/format";
 import { useDrawStore } from "@/store/drawStore";
 import { useMapStore } from "@/store/mapStore";
+import { useToolStore } from "@/store/toolStore";
 import type { DrawnFeature } from "@/types/geo";
+
+/** Imported multi-part geometries have no single layer to put handles on. */
+const EDITABLE = new Set(["Point", "LineString", "Polygon"]);
 
 const describe = (f: DrawnFeature) => {
   const m = featureMetrics(f);
@@ -19,7 +23,7 @@ const describe = (f: DrawnFeature) => {
   return "Point";
 };
 
-/** Editable list of drawn shapes: rename, recolour, hide, zoom to, delete. */
+/** Editable list of drawn shapes: rename, reshape, recolour, hide, zoom to, delete. */
 export function DrawnLayerList() {
   const features = useDrawStore((s) => s.features);
   if (!features.length)
@@ -49,11 +53,22 @@ function DrawnLayerItem({ feature }: { feature: DrawnFeature }) {
   const update = useDrawStore((s) => s.update);
   const remove = useDrawStore((s) => s.remove);
   const map = useMapStore((s) => s.map);
+  const editing = useDrawStore((s) => s.editingId === id);
+  const startEdit = useDrawStore((s) => s.startEdit);
+  const cancelEdit = useDrawStore((s) => s.cancelEdit);
   const [expanded, setExpanded] = useState(false);
 
   const zoomTo = () => {
     const bounds = geoJSON(feature).getBounds();
-    if (bounds.isValid()) map?.flyToBounds(bounds, { padding: [60, 60], maxZoom: 15, duration: 1 });
+    if (bounds.isValid()) map?.flyToBounds(bounds, { paddingTopLeft: [60, 100], paddingBottomRight: [80, 60], maxZoom: 15, duration: 1 });
+  };
+
+  const toggleEdit = () => {
+    if (editing) return cancelEdit();
+    if (!visible) update(id, { visible: true });
+    useToolStore.getState().setDrawShape(null);
+    startEdit(id);
+    zoomTo();
   };
 
   return (
@@ -75,6 +90,11 @@ function DrawnLayerItem({ feature }: { feature: DrawnFeature }) {
         <IconButton size="sm" label="Zoom to layer" onClick={zoomTo}>
           <Focus size={14} />
         </IconButton>
+        {EDITABLE.has(feature.geometry.type) && (
+          <IconButton size="sm" label={editing ? "Stop editing" : "Edit shape"} active={editing} onClick={toggleEdit}>
+            <Waypoints size={14} />
+          </IconButton>
+        )}
         <IconButton size="sm" label={visible ? "Hide" : "Show"} onClick={() => update(id, { visible: !visible })}>
           {visible ? <Eye size={14} /> : <EyeOff size={14} />}
         </IconButton>

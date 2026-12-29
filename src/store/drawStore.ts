@@ -4,8 +4,21 @@ import { persist } from "zustand/middleware";
 import { SHAPE_COLORS } from "@/config/map";
 import type { DrawShape, DrawnFeature, DrawnProps } from "@/types/geo";
 
+export interface ShapeDraft {
+  geometry: Geometry;
+  /** Circles only, in metres. */
+  radius?: number;
+}
+
 interface DrawState {
   features: DrawnFeature[];
+  /** Shape whose geometry is being edited on the map, and its unsaved changes. */
+  editingId: string | null;
+  draft: ShapeDraft | null;
+  startEdit: (id: string) => void;
+  setDraft: (draft: ShapeDraft) => void;
+  commitEdit: () => void;
+  cancelEdit: () => void;
   add: (geometry: Geometry, shape: DrawShape, extra?: Partial<DrawnProps>) => DrawnFeature;
   update: (id: string, patch: Partial<DrawnProps>) => void;
   remove: (id: string) => void;
@@ -26,6 +39,24 @@ export const useDrawStore = create<DrawState>()(
   persist(
     (set, get) => ({
       features: [],
+      editingId: null,
+      draft: null,
+      startEdit: (editingId) => set({ editingId, draft: null }),
+      setDraft: (draft) => set({ draft }),
+      cancelEdit: () => set({ editingId: null, draft: null }),
+      commitEdit: () => {
+        const { editingId, draft, features } = get();
+        set({
+          editingId: null,
+          draft: null,
+          features: features.map((f) => {
+            if (!draft || f.properties.id !== editingId) return f;
+            // A rectangle with moved corners is just a polygon.
+            const shape = f.properties.shape === "Rectangle" ? "Polygon" : f.properties.shape;
+            return { ...f, geometry: draft.geometry, properties: { ...f.properties, shape, radius: draft.radius } };
+          }),
+        });
+      },
       add: (geometry, shape, extra) => {
         const count = get().features.filter((f) => f.properties.shape === shape).length + 1;
         const feature: DrawnFeature = {
@@ -50,8 +81,11 @@ export const useDrawStore = create<DrawState>()(
             f.properties.id === id ? { ...f, properties: { ...f.properties, ...patch } } : f
           ),
         }),
-      remove: (id) => set({ features: get().features.filter((f) => f.properties.id !== id) }),
-      clear: () => set({ features: [] }),
+      remove: (id) => {
+        if (get().editingId === id) get().cancelEdit();
+        set({ features: get().features.filter((f) => f.properties.id !== id) });
+      },
+      clear: () => set({ features: [], editingId: null, draft: null }),
       importCollection: (collection) => {
         const valid = collection.features.filter((f) => f.geometry);
         valid.forEach((f) => {
@@ -65,6 +99,6 @@ export const useDrawStore = create<DrawState>()(
         return valid.length;
       },
     }),
-    { name: "awesome-gis:drawings", version: 1 }
+    { name: "awesome-gis:drawings", version: 1, partialize: (s) => ({ features: s.features }) }
   )
 );

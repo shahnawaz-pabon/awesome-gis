@@ -16,11 +16,13 @@ const metricLabel = (f: DrawnFeature) => {
 /** Renders the user's drawn shapes from the draw store. */
 export function DrawnLayer() {
   const features = useDrawStore((s) => s.features);
+  const editingId = useDrawStore((s) => s.editingId);
 
   return (
     <>
       {features
-        .filter((f) => f.properties.visible)
+        // The shape being edited is drawn by ShapeEditor instead.
+        .filter((f) => f.properties.visible && f.properties.id !== editingId)
         .map((f) => {
           const { id, color, name } = f.properties;
           const metric = metricLabel(f);

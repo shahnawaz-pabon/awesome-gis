@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { Kbd } from "@/components/ui/Kbd";
+import { useDrawStore } from "@/store/drawStore";
 import { useToolStore, type ToolId } from "@/store/toolStore";
 
 const hints: Record<ToolId, string> = {
@@ -13,11 +14,12 @@ const hints: Record<ToolId, string> = {
 /** Floating banner explaining the active tool. */
 export function ToolHint() {
   const activeTool = useToolStore((s) => s.activeTool);
+  const editing = useDrawStore((s) => s.editingId !== null);
   const setActiveTool = useToolStore((s) => s.setActiveTool);
 
   return (
     <AnimatePresence>
-      {activeTool && (
+      {activeTool && !editing && (
         <motion.div
           key={activeTool}
           initial={{ opacity: 0, y: -16, scale: 0.95 }}
