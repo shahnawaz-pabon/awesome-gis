@@ -8,7 +8,7 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   children: ReactNode;
 }
 
-const sizes = { sm: "size-8 rounded-lg", md: "size-10 rounded-xl", lg: "size-11 rounded-xl" };
+const sizes = { sm: "size-8 rounded-full", md: "size-10 rounded-full", lg: "size-11 rounded-full" };
 
 /** Square icon-only button; `label` doubles as tooltip and accessible name. */
 export function IconButton({ label, active, size = "md", className, children, ...props }: IconButtonProps) {

@@ -37,7 +37,7 @@ export function createPinIcon(kind: PoiKind, scale = 1): L.DivIcon {
     html: `
       <div class="group relative" style="width:${size}px;height:${size}px">
         <div class="absolute inset-0 rounded-[50%_50%_50%_0] -rotate-45 border-2 border-white shadow-lg transition-transform duration-200 group-hover:scale-110"
-             style="background:linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 70%, black))"></div>
+             style="background:linear-gradient(135deg, color-mix(in oklab, ${color} 82%, white), ${color})"></div>
         <div class="absolute inset-0 grid place-items-center pb-[18%] text-white">${svg}</div>
       </div>`,
   });

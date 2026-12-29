@@ -11,7 +11,7 @@ export function Section({ title, action, children }: SectionProps) {
   return (
     <section className="space-y-3">
       <header className="flex items-center justify-between">
-        <h3 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h3>
+        <h3 className="eyebrow">{title}</h3>
         {action}
       </header>
       {children}

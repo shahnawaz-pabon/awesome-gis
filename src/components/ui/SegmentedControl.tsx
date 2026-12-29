@@ -19,7 +19,7 @@ interface SegmentedControlProps<T extends string> {
 export function SegmentedControl<T extends string>({ value, options, onChange, className }: SegmentedControlProps<T>) {
   const layoutId = useId();
   return (
-    <div className={cn("flex rounded-xl bg-surface-2 p-1", className)} role="radiogroup">
+    <div className={cn("flex rounded-full border border-line bg-surface-2/70 p-1", className)} role="radiogroup">
       {options.map((opt) => {
         const selected = opt.value === value;
         return (
@@ -30,14 +30,14 @@ export function SegmentedControl<T extends string>({ value, options, onChange, c
             aria-checked={selected}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "relative flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors",
-              selected ? "text-fg" : "text-muted hover:text-fg"
+              "relative flex flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium transition-colors",
+              selected ? "text-accent-fg" : "text-muted hover:text-fg"
             )}
           >
             {selected && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-lg bg-surface-solid shadow-sm"
+                className="absolute inset-0 rounded-full bg-accent shadow-sm"
                 transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
               />
             )}

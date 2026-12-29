@@ -20,7 +20,7 @@ export function useApplyTheme() {
   const isDark = useIsDark();
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0b1220" : "#f1f5f9");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0d1117" : "#fcfbff");
   }, [isDark]);
   return isDark;
 }
